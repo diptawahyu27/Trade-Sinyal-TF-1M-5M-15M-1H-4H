@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crypto Futures Signal - Binance</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>🚀 Dashboard Sinyal Crypto Futures</h1>
+      <p class="subtitle">Berbasis Trend, SNR, dan Whale Order Book Binance Futures</p>
+    </div>
+    <div class="controls">
+      <label for="pairSearch">🔎 Cari Pair Futures</label>
+      <input id="pairSearch" type="text" placeholder="Contoh: BTCUSDT" autocomplete="off" />
+      <select id="pairSelect" aria-label="Pilih Pair Futures"></select>
+      <button id="refreshButton" type="button">🔄 Muat Ulang Data</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="status-bar">
+      <span id="connectionStatus">🟡 Status WebSocket: Menghubungkan...</span>
+      <span id="activePair">📌 Pair Aktif: -</span>
+      <span id="lastUpdate">⏱️ Update Terakhir: -</span>
+    </section>
+
+    <section class="layout-main">
+      <section id="dashboard" class="dashboard-grid">
+        <!-- Panel timeframe dirender dari JS -->
+      </section>
+
+      <aside class="whale-side-box">
+        <h2>🐋 Whale Order Book (Global)</h2>
+        <div class="whale-columns">
+          <div>
+            <strong>🟢 BUY Walls</strong>
+            <ul id="globalWhaleBuyList">
+              <li>Menunggu data...</li>
+            </ul>
+          </div>
+          <div>
+            <strong>🔴 SELL Walls</strong>
+            <ul id="globalWhaleSellList">
+              <li>Menunggu data...</li>
+            </ul>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <template id="timeframeCardTemplate">
+    <article class="card">
+      <div class="card-header">
+        <h2 class="tf-title">⏰ TF</h2>
+        <span class="price-badge">💲 Harga: -</span>
+      </div>
+      <canvas class="mini-chart" width="600" height="180"></canvas>
+
+      <div class="analysis-grid">
+        <div>📈 <strong>Trend:</strong> <span data-field="trend">-</span></div>
+        <div>📌 <strong>Status Posisi:</strong> <span data-field="positionStatus">🟡 TUNGGU</span></div>
+        <div>🛡️ <strong>Support:</strong> <span data-field="support">-</span></div>
+        <div>🚧 <strong>Resistance:</strong> <span data-field="resistance">-</span></div>
+        <div>🎯 <strong>Entry:</strong> <span data-field="entry">-</span></div>
+        <div>✅ <strong>Take Profit:</strong> <span data-field="tp">-</span></div>
+        <div>🛑 <strong>Stop Loss:</strong> <span data-field="sl">-</span></div>
+        <div>🔥 <strong>Signal:</strong> <span data-field="signal" class="signal-wait">⏳ Tunggu Konfirmasi</span></div>
+        <div>📊 <strong>Confidence:</strong> <span data-field="confidence">0%</span></div>
+      </div>
+
+
+      <div class="analysis-notes">
+        <h3>📝 Analisis</h3>
+        <p data-field="notes">Menunggu data Binance...</p>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
